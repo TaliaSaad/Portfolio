@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng. Talia Nabil Saad | AI & NLP Engineer</title>
+
+  <!-- Google Fonts: Cormorant Garamond for refined editorial headings & Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for crisp engineering & social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pearl: {
+              50: '#FDFBFC',
+              100: '#F8F2F5',
+              200: '#EFE3E8',
+            },
+            roseGold: {
+              300: '#F5B5C4',
+              400: '#E88DA3',
+              500: '#D16B84',
+              600: '#B84E68',
+              700: '#963A51',
+            },
+            velvet: {
+              950: '#120D11',
+              900: '#191217',
+              800: '#241A21',
+              700: '#33252F',
+            },
+          },
+          boxShadow: {
+            'soft-rose': '0 12px 35px -10px rgba(209, 107, 132, 0.16)',
+            'glow-rose': '0 0 30px rgba(245, 181, 196, 0.18)',
+          }
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle glassmorphism and smooth transitions */
+    body {
+      background-color: #FDFBFC;
+      color: #2B2026;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    html.dark body {
+      background-color: #120D11;
+      color: #F6EFF3;
+    }
+
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .card-surface {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease,
+                  background-color 0.45s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Smooth reveal animation that defaults to visible so content never stays hidden */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.reveal-pending {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(209, 107, 132, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(209, 107, 132, 0.6);
+    }
+
+    /* Night Mode Only: Cute Chubby Rose-Pink (#F2B5C4) Line-Art Cat */
+    #nightCatRunner {
+      position: fixed;
+      bottom: 6px;
+      left: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: none;
+      will-change: transform;
+      filter: drop-shadow(0 0 9px rgba(242, 181, 196, 0.42));
+    }
+
+    html.dark #nightCatRunner {
+      display: block;
+    }
+
+    .cat-walk-stage {
+      animation: catPlumpBob 0.54s ease-in-out infinite alternate;
+    }
+
+    .cat-leg-a {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: catLegSwingA 0.54s ease-in-out infinite alternate;
+    }
+
+    .cat-leg-b {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: catLegSwingB 0.54s ease-in-out infinite alternate;
+    }
+
+    .cat-tail-wag {
+      transform-box: fill-box;
+      transform-origin: 18% 85%;
+      animation: catTailWag 1.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes catPlumpBob {
+      0% { transform: translateY(0px) rotate(-1deg); }
+      100% { transform: translateY(-2.5px) rotate(1deg); }
+    }
+
+    @keyframes catLegSwingA {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(16deg); }
+    }
+
+    @keyframes catLegSwingB {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-16deg); }
+    }
+
+    @keyframes catTailWag {
+      0% { transform: rotate(-12deg); }
+      100% { transform: rotate(14deg); }
+    }
+  </style>
+</head>
+
+<body class="bg-pearl-50 text-[#2B2026] dark:bg-velvet-950 dark:text-[#F6EFF3] font-sans antialiased selection:bg-roseGold-500 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav bg-pearl-50/80 dark:bg-velvet-950/80 border-b border-roseGold-500/15 dark:border-roseGold-300/10 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Monogram & Name -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 text-white flex items-center justify-center font-serif text-xl font-bold shadow-soft-rose group-hover:scale-105 transition-transform">
+          T
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl font-bold tracking-wide leading-none text-[#2B2026] dark:text-[#F6EFF3]">
+            Talia Saad<span class="text-roseGold-500">.</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-roseGold-600 dark:text-roseGold-300 font-medium mt-0.5">
+            AI & NLP Engineer
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#5A4752] dark:text-[#CBBAC4]">
+        <a href="#about" class="hover:text-roseGold-600 dark:hover:text-roseGold-300 transition-colors">About</a>
+        <a href="#skills" class="hover:text-roseGold-600 dark:hover:text-roseGold-300 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-roseGold-600 dark:hover:text-roseGold-300 transition-colors">Projects</a>
+        <a href="#education" class="hover:text-roseGold-600 dark:hover:text-roseGold-300 transition-colors">Education</a>
+        <a href="#contact" class="hover:text-roseGold-600 dark:hover:text-roseGold-300 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <!-- Day / Night Mode Switch -->
+        <button id="themeToggle" type="button" aria-label="Toggle Day and Night Mode" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-pearl-100 dark:bg-velvet-800 border border-roseGold-500/20 dark:border-roseGold-300/20 text-xs font-semibold text-[#4A3842] dark:text-roseGold-300 hover:border-roseGold-500/50 transition-all shadow-sm">
+          <i id="themeIcon" class="fa-solid fa-moon text-roseGold-600 dark:text-roseGold-300 text-sm"></i>
+          <span id="themeLabel" class="hidden sm:inline">Night Mode</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 rounded-xl bg-pearl-100 dark:bg-velvet-800 border border-roseGold-500/20 flex items-center justify-center text-[#2B2026] dark:text-[#F6EFF3]">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-pearl-50/95 dark:bg-velvet-900/95 border-b border-roseGold-500/15 px-6 py-5 space-y-3">
+      <a href="#about" class="mobile-link block py-2 text-base font-medium hover:text-roseGold-500">About Me</a>
+      <a href="#skills" class="mobile-link block py-2 text-base font-medium hover:text-roseGold-500">Technical Skills</a>
+      <a href="#projects" class="mobile-link block py-2 text-base font-medium hover:text-roseGold-500">Projects</a>
+      <a href="#education" class="mobile-link block py-2 text-base font-medium hover:text-roseGold-500">Education</a>
+      <a href="#contact" class="mobile-link block py-2 text-base font-medium hover:text-roseGold-500">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen pt-28 pb-20 flex items-center overflow-hidden">
+    <!-- Interactive Subtle Neural Network Canvas Background -->
+    <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65 dark:opacity-50"></canvas>
+
+    <!-- Ambient Soft Radial Gradients -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-roseGold-400/15 dark:bg-roseGold-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -left-24 w-80 h-80 rounded-full bg-roseGold-300/20 dark:bg-roseGold-400/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pearl-100/90 dark:bg-velvet-800/90 border border-roseGold-500/25 dark:border-roseGold-300/20 text-xs font-semibold tracking-wider uppercase text-roseGold-700 dark:text-roseGold-300 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-roseGold-500 animate-pulse"></span>
+            Informatics Engineer • AI & NLP Specialist
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.1] tracking-tight text-[#24191F] dark:text-white">
+            Eng. Talia Nabil Saad
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-roseGold-600 dark:text-roseGold-300">
+            Artificial Intelligence & Natural Language Processing Engineer
+          </p>
+
+          <p class="text-base sm:text-lg text-[#5B4953] dark:text-[#CBBAC4] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Passionate about teaching machines to understand human language and reasoning. I believe Artificial Intelligence is the foundation of tomorrow’s innovation—and I dedicate my engineering craft to building intelligent, human-centric solutions.
+          </p>
+
+          <!-- Primary Call-to-Actions -->
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-roseGold-500 to-roseGold-600 hover:from-roseGold-600 hover:to-roseGold-700 text-white font-semibold text-sm shadow-soft-rose transition-all hover:scale-[1.02] flex items-center gap-2.5">
+              <span>Explore My Projects</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+            <a href="#contact" class="px-7 py-3.5 rounded-2xl bg-white/80 dark:bg-velvet-800/80 hover:bg-pearl-100 dark:hover:bg-velvet-700 text-[#2B2026] dark:text-[#F6EFF3] font-semibold text-sm border border-roseGold-500/25 dark:border-roseGold-300/20 transition-all flex items-center gap-2.5">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
+            <span class="text-xs uppercase tracking-widest text-[#7A6570] dark:text-[#9E8B96] font-semibold">Profiles:</span>
+            <a id="heroGithubLink" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white dark:bg-velvet-800 border border-roseGold-500/20 dark:border-roseGold-300/20 flex items-center justify-center text-[#2B2026] dark:text-[#F6EFF3] hover:text-roseGold-600 dark:hover:text-roseGold-300 hover:border-roseGold-500 transition-all" title="GitHub Profile">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+            <a id="heroLinkedinLink" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white dark:bg-velvet-800 border border-roseGold-500/20 dark:border-roseGold-300/20 flex items-center justify-center text-[#2B2026] dark:text-[#F6EFF3] hover:text-roseGold-600 dark:hover:text-roseGold-300 hover:border-roseGold-500 transition-all" title="LinkedIn Profile">
+              <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </a>
+            <button type="button" onclick="openLinksModal()" class="text-xs font-medium text-roseGold-600 dark:text-roseGold-300 hover:underline flex items-center gap-1.5 ml-1">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>Set My Links</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: AI & NLP Engineering Signature Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Decorative Glow Frame -->
+            <div class="absolute -inset-1 rounded-[2rem] bg-gradient-to-tr from-roseGold-400/40 via-roseGold-300/20 to-roseGold-600/40 blur-lg"></div>
+            
+            <div class="relative rounded-[2rem] bg-white/90 dark:bg-velvet-900/90 border border-roseGold-500/20 dark:border-roseGold-300/20 p-7 sm:p-8 shadow-soft-rose dark:shadow-glow-rose backdrop-blur-md">
+              
+              <!-- Top Window Bar -->
+              <div class="flex items-center justify-between pb-5 mb-5 border-b border-roseGold-500/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-roseGold-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-roseGold-300"></span>
+                  <span class="w-3 h-3 rounded-full bg-pearl-200 dark:bg-velvet-700"></span>
+                </div>
+                <span class="text-xs font-mono text-roseGold-600 dark:text-roseGold-300 bg-pearl-100 dark:bg-velvet-800 px-3 py-1 rounded-full">
+                  nlp_vision.py
+                </span>
+              </div>
+
+              <!-- Elegant AI Profile Summary -->
+              <div class="space-y-4 font-mono text-xs sm:text-sm leading-relaxed">
+                <div class="text-[#7E6774] dark:text-[#9D8995]"># Defining Engineering Vision</div>
+                <div>
+                  <span class="text-roseGold-600 dark:text-roseGold-300 font-semibold">class</span>
+                  <span class="text-[#2B2026] dark:text-white font-semibold"> AIEngineer</span>:
+                </div>
+                <div class="pl-4 space-y-2 text-[#4B3A44] dark:text-[#D8C8D1]">
+                  <p><span class="text-roseGold-500">name</span> = <span class="text-emerald-700 dark:text-emerald-300">"Talia Nabil Saad"</span></p>
+                  <p><span class="text-roseGold-500">focus</span> = [<span class="text-emerald-700 dark:text-emerald-300">"NLP"</span>, <span class="text-emerald-700 dark:text-emerald-300">"Deep Learning"</span>, <span class="text-emerald-700 dark:text-emerald-300">"LLMs"</span>]</p>
+                  <p><span class="text-roseGold-500">alma_mater</span> = <span class="text-emerald-700 dark:text-emerald-300">"Latakia University"</span></p>
+                  <p><span class="text-roseGold-500">mindset</span> = <span class="text-emerald-700 dark:text-emerald-300">"Shaping the future with AI"</span></p>
+                </div>
+              </div>
+
+              <!-- Highlight Metrics -->
+              <div class="mt-7 pt-5 border-t border-roseGold-500/15 grid grid-cols-2 gap-4">
+                <div class="p-3.5 rounded-2xl bg-pearl-100/80 dark:bg-velvet-800/80 text-center">
+                  <div class="font-serif text-2xl font-bold text-roseGold-600 dark:text-roseGold-300">AI & NLP</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#6A5561] dark:text-[#B4A1AC] mt-0.5">Core Specialization</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-pearl-100/80 dark:bg-velvet-800/80 text-center">
+                  <div class="font-serif text-2xl font-bold text-roseGold-600 dark:text-roseGold-300">Python</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#6A5561] dark:text-[#B4A1AC] mt-0.5">Primary Stack</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & VISION SECTION ==================== -->
+  <section id="about" class="py-20 sm:py-28 relative">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-roseGold-600 dark:text-roseGold-300">
+          About & Philosophy
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-[#24191F] dark:text-white">
+          Where Language Meets Intelligence
+        </h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-roseGold-400 to-roseGold-600 mx-auto mt-5 rounded-full"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Personal Statement Card -->
+        <div class="reveal lg:col-span-7 rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-8 sm:p-10 shadow-soft-rose">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-pearl-100 dark:bg-velvet-800 text-roseGold-600 dark:text-roseGold-300 mb-6">
+            <i class="fa-solid fa-sparkles text-xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4 text-[#24191F] dark:text-white">
+            Driven by Curiosity, Guided by the Future
+          </h3>
+          <div class="space-y-4 text-[#584650] dark:text-[#CBBAC4] leading-relaxed text-base">
+            <p>
+              Hello! I’m <strong class="text-[#2B2026] dark:text-white font-semibold">Talia Nabil Saad</strong>, an Informatics Engineer specializing in <strong class="text-roseGold-600 dark:text-roseGold-300 font-semibold">Artificial Intelligence and Natural Language Processing</strong>. My journey into AI began with a deep fascination for how human language—rich, nuanced, and expressive—can be understood and generated by intelligent algorithms.
+            </p>
+            <p>
+              I genuinely love this field because I see <strong class="text-[#2B2026] dark:text-white font-semibold">Artificial Intelligence as the true architect of the future</strong>. From intelligent assistants to semantic analysis and deep neural architectures, AI empowers us to solve complex real-world problems with elegance and precision.
+            </p>
+            <p>
+              Whether I am architecting Python applications from the ground up or experimenting with NLP pipelines, I bring analytical rigor, creativity, and continuous dedication to every line of code.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Pillars Cards -->
+        <div class="reveal lg:col-span-5 space-y-5">
+          <div class="card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-6 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-roseGold-500/10 text-roseGold-600 dark:text-roseGold-300 flex items-center justify-center">
+              <i class="fa-solid fa-brain text-xl"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-xl font-bold text-[#24191F] dark:text-white">Natural Language Processing</h4>
+              <p class="text-sm text-[#5F4D57] dark:text-[#BFAEB8] mt-1 leading-relaxed">
+                Transforming unstructured text into meaningful insights through tokenization, embeddings, sentiment modeling, and language understanding.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-6 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-roseGold-500/10 text-roseGold-600 dark:text-roseGold-300 flex items-center justify-center">
+              <i class="fa-solid fa-code text-xl"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-xl font-bold text-[#24191F] dark:text-white">Clean Algorithmic Craft</h4>
+              <p class="text-sm text-[#5F4D57] dark:text-[#BFAEB8] mt-1 leading-relaxed">
+                Building reliable Python utilities, logical engines, and modular software foundations with attention to detail and clarity.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-6 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-roseGold-500/10 text-roseGold-600 dark:text-roseGold-300 flex items-center justify-center">
+              <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-xl font-bold text-[#24191F] dark:text-white">Future-Forward Innovation</h4>
+              <p class="text-sm text-[#5F4D57] dark:text-[#BFAEB8] mt-1 leading-relaxed">
+                Constantly exploring emerging AI paradigms, transformer architectures, and practical intelligent systems that shape tomorrow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+  <section id="skills" class="py-20 sm:py-28 bg-pearl-100/70 dark:bg-velvet-900/50 border-y border-roseGold-500/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-roseGold-600 dark:text-roseGold-300">
+          Technical Arsenal
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-[#24191F] dark:text-white">
+          Skills & Engineering Stack
+        </h2>
+        <p class="text-sm sm:text-base text-[#5E4B55] dark:text-[#C5B3BD] mt-3">
+          Core technologies, mathematical foundations, and frameworks powering my AI and software projects.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Category 1: AI & NLP -->
+        <div class="reveal card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-7 shadow-soft-rose">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <i class="fa-solid fa-language text-xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-2">
+            AI & Natural Language Processing
+          </h3>
+          <p class="text-xs text-[#6E5965] dark:text-[#AD9BA5] mb-5">
+            Core intelligence & linguistic modeling capabilities
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Natural Language Processing</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Machine Learning</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Deep Learning</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Text Preprocessing</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Sentiment Analysis</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Transformers & LLMs</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Programming & Core CS -->
+        <div class="reveal card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-7 shadow-soft-rose">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <i class="fa-solid fa-terminal text-lg"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-2">
+            Programming & Algorithms
+          </h3>
+          <p class="text-xs text-[#6E5965] dark:text-[#AD9BA5] mb-5">
+            Software engineering & problem-solving languages
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Python</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">C++</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Data Structures</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Algorithms</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Object-Oriented Design</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">SQL</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Libraries & Developer Tools -->
+        <div class="reveal card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-7 shadow-soft-rose">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <i class="fa-solid fa-layer-group text-lg"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-2">
+            Frameworks & Tools
+          </h3>
+          <p class="text-xs text-[#6E5965] dark:text-[#AD9BA5] mb-5">
+            Data science ecosystem & version control
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">NumPy & Pandas</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Scikit-Learn</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">NLTK & spaCy</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">PyTorch / TensorFlow</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Hugging Face</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pearl-100 dark:bg-velvet-800 text-[#3B2C34] dark:text-roseGold-300 border border-roseGold-500/15">Git & GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SHOWCASE SECTION ==================== -->
+  <section id="projects" class="py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-3xl mx-auto text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-roseGold-600 dark:text-roseGold-300">
+          Selected Works
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-[#24191F] dark:text-white">
+          Python Projects
+        </h2>
+        <p class="text-sm sm:text-base text-[#5E4B55] dark:text-[#C5B3BD] mt-3">
+          Focused Python utilities highlighting clean algorithmic logic and practical engineering.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="mt-8 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-pearl-100 dark:bg-velvet-800 border border-roseGold-500/15">
+          <button type="button" class="filter-btn active px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-roseGold-500 text-white shadow-sm" data-filter="all">
+            All Projects
+          </button>
+          <button type="button" class="filter-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#5B4953] dark:text-[#CBBAC4] hover:text-roseGold-600" data-filter="python">
+            Python Core
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid (Strictly ONLY 2 Projects: Smart Password Generator & Interactive Number Guessing Engine) -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-7 max-w-4xl mx-auto">
+
+        <!-- Project 1: Smart Password Generator -->
+        <article class="project-card reveal card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-7 shadow-soft-rose flex flex-col justify-between" data-category="python">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-roseGold-500/10 text-roseGold-600 dark:text-roseGold-300">
+                Python Security Utility
+              </span>
+              <i class="fa-solid fa-shield-halved text-roseGold-400 text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-2.5">
+              Smart Password Generator
+            </h3>
+            <p class="text-sm text-[#5E4B55] dark:text-[#C5B3BD] leading-relaxed mb-5">
+              A customizable Python cryptographic utility that generates high-entropy, resilient passwords based on user-defined complexity rules, character pools, and security strength metrics.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">Python</span>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">Secrets / Random</span>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">CLI</span>
+            </div>
+            <div class="pt-4 border-t border-roseGold-500/10 flex items-center justify-between">
+              <button type="button" onclick="openProjectModal('Smart Password Generator', 'Engineered in Python to produce secure, randomized credentials with configurable length, uppercase/lowercase toggles, digits, and special symbols, ensuring strong entropy against brute-force attacks.', ['Python 3', 'Secrets Module', 'String Manipulation', 'Input Validation'])" class="text-xs font-semibold text-roseGold-600 dark:text-roseGold-300 hover:underline flex items-center gap-1.5">
+                <span>Project Details</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="github-project-link text-[#5B4953] dark:text-[#CBBAC4] hover:text-roseGold-500 transition-colors" title="View on GitHub">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Interactive Number Guessing Engine -->
+        <article class="project-card reveal card-surface rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/15 dark:border-roseGold-300/15 p-7 shadow-soft-rose flex flex-col justify-between" data-category="python">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-roseGold-500/10 text-roseGold-600 dark:text-roseGold-300">
+                Python Algorithmic Logic
+              </span>
+              <i class="fa-solid fa-dice text-roseGold-400 text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-2.5">
+              Interactive Number Guessing Engine
+            </h3>
+            <p class="text-sm text-[#5E4B55] dark:text-[#C5B3BD] leading-relaxed mb-5">
+              An interactive Python logic engine featuring dynamic range selection, intelligent directional hints, attempt efficiency tracking, and structured exception handling for seamless user interaction.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">Python</span>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">Control Flow</span>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-pearl-100 dark:bg-velvet-800 text-[#5B4953] dark:text-[#D5C3CD]">Algorithms</span>
+            </div>
+            <div class="pt-4 border-t border-roseGold-500/10 flex items-center justify-between">
+              <button type="button" onclick="openProjectModal('Interactive Number Guessing Engine', 'A clean Python implementation demonstrating algorithmic search intuition, boundary validation, score calculation based on optimal binary-search steps, and interactive feedback.', ['Python 3', 'Algorithmic Logic', 'Exception Handling'])" class="text-xs font-semibold text-roseGold-600 dark:text-roseGold-300 hover:underline flex items-center gap-1.5">
+                <span>Project Details</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="github-project-link text-[#5B4953] dark:text-[#CBBAC4] hover:text-roseGold-500 transition-colors" title="View on GitHub">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Full Repository CTA Banner -->
+      <div class="reveal mt-12 rounded-3xl bg-gradient-to-r from-pearl-100 via-white to-pearl-100 dark:from-velvet-900 dark:via-velvet-800 dark:to-velvet-900 border border-roseGold-500/20 p-7 sm:p-9 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="text-center sm:text-left">
+          <h4 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white">
+            Explore More Code & AI Experiments
+          </h4>
+          <p class="text-sm text-[#5E4B55] dark:text-[#C5B3BD] mt-1">
+            Browse additional Python scripts, NLP notebooks, and ongoing artificial intelligence repositories on my GitHub.
+          </p>
+        </div>
+        <a id="bannerGithubLink" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-6 py-3 rounded-2xl bg-[#24191F] dark:bg-roseGold-500 text-white font-semibold text-sm hover:opacity-90 transition-all flex items-center gap-2.5 shadow-sm">
+          <i class="fa-brands fa-github text-base"></i>
+          <span>Visit GitHub Profile</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION SECTION ==================== -->
+  <section id="education" class="py-20 sm:py-28 bg-pearl-100/70 dark:bg-velvet-900/50 border-y border-roseGold-500/10">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="reveal text-center mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-roseGold-600 dark:text-roseGold-300">
+          Academic Foundation
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-[#24191F] dark:text-white">
+          Education & Specialization
+        </h2>
+      </div>
+
+      <!-- Degree Card -->
+      <div class="reveal relative rounded-[2rem] bg-white dark:bg-velvet-900 border border-roseGold-500/20 dark:border-roseGold-300/20 p-8 sm:p-10 shadow-soft-rose">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-roseGold-500/15">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-roseGold-400 to-roseGold-600 text-white flex items-center justify-center shrink-0 shadow-soft-rose">
+              <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#24191F] dark:text-white">
+                Bachelor’s Degree in Informatics Engineering
+              </h3>
+              <p class="text-base font-semibold text-roseGold-600 dark:text-roseGold-300 mt-1">
+                Specialization in Artificial Intelligence
+              </p>
+            </div>
+          </div>
+          <span class="self-start sm:self-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-pearl-100 dark:bg-velvet-800 text-[#4D3B45] dark:text-roseGold-300 border border-roseGold-500/20">
+            Latakia University
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#5B4953] dark:text-[#CBBAC4] leading-relaxed mb-6">
+          Completed rigorous engineering coursework in computer science, mathematical modeling, algorithms, and specialized Artificial Intelligence tracks—building a strong theoretical and practical foundation in Natural Language Processing, Neural Networks, and Intelligent Systems.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-pearl-50 dark:bg-velvet-800/70 border border-roseGold-500/10">
+            <div class="text-xs font-bold text-roseGold-600 dark:text-roseGold-300 uppercase">Core Focus</div>
+            <div class="text-sm font-medium mt-0.5 text-[#2B2026] dark:text-white">Artificial Intelligence & NLP</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-pearl-50 dark:bg-velvet-800/70 border border-roseGold-500/10">
+            <div class="text-xs font-bold text-roseGold-600 dark:text-roseGold-300 uppercase">Engineering</div>
+            <div class="text-sm font-medium mt-0.5 text-[#2B2026] dark:text-white">Software & Algorithms</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-pearl-50 dark:bg-velvet-800/70 border border-roseGold-500/10">
+            <div class="text-xs font-bold text-roseGold-600 dark:text-roseGold-300 uppercase">Institution</div>
+            <div class="text-sm font-medium mt-0.5 text-[#2B2026] dark:text-white">Latakia University</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & CONNECT SECTION ==================== -->
+  <section id="contact" class="py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-roseGold-600 dark:text-roseGold-300">
+          Let’s Connect
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-[#24191F] dark:text-white">
+          Start a Conversation
+        </h2>
+        <p class="text-sm sm:text-base text-[#5E4B55] dark:text-[#C5B3BD] mt-3">
+          Open to collaborations, AI & NLP research discussions, and engineering opportunities. Connect with me directly through my professional profiles.
+        </p>
+      </div>
+
+      <div class="reveal grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <!-- LinkedIn Card -->
+        <a id="contactLinkedinCard" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="card-surface group rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/20 dark:border-roseGold-300/20 p-7 shadow-soft-rose flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-roseGold-500/10 group-hover:bg-roseGold-500 text-roseGold-600 dark:text-roseGold-300 group-hover:text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-linkedin-in text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white">LinkedIn</h3>
+              <p class="text-xs sm:text-sm text-[#6C5763] dark:text-[#B5A2AD]">Professional network & credentials</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-roseGold-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+        </a>
+
+        <!-- GitHub Card -->
+        <a id="contactGithubCard" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-surface group rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/20 dark:border-roseGold-300/20 p-7 shadow-soft-rose flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-roseGold-500/10 group-hover:bg-roseGold-500 text-roseGold-600 dark:text-roseGold-300 group-hover:text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-github text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white">GitHub</h3>
+              <p class="text-xs sm:text-sm text-[#6C5763] dark:text-[#B5A2AD]">AI, NLP & Python code repositories</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-roseGold-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 border-t border-roseGold-500/15 dark:border-roseGold-300/10 bg-pearl-100/50 dark:bg-velvet-950">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#6B5662] dark:text-[#A4919C]">
+      <div class="font-serif text-base font-bold text-[#24191F] dark:text-white">
+        Eng. Talia Nabil Saad <span class="text-roseGold-500">•</span> AI & NLP Engineer
+      </div>
+      <div>
+        Crafted with elegance & intelligence • <span id="currentYear"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NIGHT MODE ONLY: CHUBBY ROSE-PINK CAT ==================== -->
+  <div id="nightCatRunner" aria-hidden="true">
+    <div class="cat-walk-stage">
+      <svg id="nightCatSvg" width="104" height="68" viewBox="0 0 116 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fluffy chubby tail -->
+        <path class="cat-tail-wag" d="M24 49 C 9 48, 4 30, 14 21 C 20 15, 27 21, 23 28 C 21 32, 15 30, 16 25" stroke="#F2B5C4" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        <!-- Back & front stubby paws -->
+        <path class="cat-leg-a" d="M35 51 L 33 65" stroke="#F2B5C4" stroke-width="3.3" stroke-linecap="round" />
+        <path class="cat-leg-b" d="M46 51 L 48 65" stroke="#F2B5C4" stroke-width="3.3" stroke-linecap="round" />
+        <path class="cat-leg-b" d="M64 51 L 62 65" stroke="#F2B5C4" stroke-width="3.3" stroke-linecap="round" />
+        <path class="cat-leg-a" d="M74 51 L 76 65" stroke="#F2B5C4" stroke-width="3.3" stroke-linecap="round" />
+        <!-- Plump chubby body -->
+        <ellipse cx="55" cy="45" rx="27" ry="16" fill="#191217" stroke="#F2B5C4" stroke-width="2.6" />
+        <!-- Sweet collar & star charm -->
+        <path d="M69 32 Q 76 38 82 32" stroke="#F2B5C4" stroke-width="2" stroke-linecap="round" fill="none" />
+        <circle cx="76" cy="38" r="2.3" fill="#F2B5C4" />
+        <!-- Chubby round head -->
+        <circle cx="81" cy="25" r="15" fill="#191217" stroke="#F2B5C4" stroke-width="2.6" />
+        <!-- Cute pointed ears -->
+        <path d="M69 15 L 67 4 L 77 11" stroke="#F2B5C4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#191217" />
+        <path d="M85 11 L 94 4 L 93 15" stroke="#F2B5C4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#191217" />
+        <!-- Happy eyes, nose & :3 mouth -->
+        <path d="M75 24 Q 77.5 21.5 80 24" stroke="#F2B5C4" stroke-width="2" stroke-linecap="round" fill="none" />
+        <path d="M86 24 Q 88.5 21.5 91 24" stroke="#F2B5C4" stroke-width="2" stroke-linecap="round" fill="none" />
+        <circle cx="83" cy="27.5" r="1.6" fill="#F2B5C4" />
+        <path d="M80 30.5 Q 81.5 32.5 83 30.5 Q 84.5 32.5 86 30.5" stroke="#F2B5C4" stroke-width="1.7" stroke-linecap="round" fill="none" />
+        <!-- Delicate whiskers -->
+        <path d="M66 26 L 59 25 M66.5 29.5 L 59.5 31" stroke="#F2B5C4" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M96 26 L 103 25 M95.5 29.5 L 102.5 31" stroke="#F2B5C4" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/25 p-7 sm:p-8 shadow-2xl">
+      <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pearl-100 dark:bg-velvet-800 text-[#2B2026] dark:text-white flex items-center justify-center hover:bg-roseGold-500 hover:text-white transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-roseGold-600 dark:text-roseGold-300">Technical Overview</span>
+      <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#24191F] dark:text-white mt-1 mb-4"></h3>
+      <p id="modalDesc" class="text-sm sm:text-base text-[#5B4953] dark:text-[#CBBAC4] leading-relaxed mb-6"></p>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#7A6570] dark:text-[#9E8B96] mb-2">Technologies Used</div>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMIZE PROFILE LINKS MODAL ==================== -->
+  <div id="linksModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-velvet-900 border border-roseGold-500/25 p-7 shadow-2xl">
+      <button type="button" onclick="closeLinksModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pearl-100 dark:bg-velvet-800 text-[#2B2026] dark:text-white flex items-center justify-center hover:bg-roseGold-500 hover:text-white transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-serif text-2xl font-bold text-[#24191F] dark:text-white mb-1">Personalize Your Links</h3>
+      <p class="text-xs text-[#6B5662] dark:text-[#B4A1AC] mb-5">
+        Paste your exact GitHub and LinkedIn URLs below to update all buttons across your portfolio immediately.
+      </p>
+      <div class="space-y-4">
+        <div>
+          <label for="inputGithub" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-[#4D3B45] dark:text-roseGold-300">GitHub URL</label>
+          <input id="inputGithub" type="url" placeholder="https://github.com/yourusername" class="w-full px-4 py-2.5 rounded-xl bg-pearl-50 dark:bg-velvet-800 border border-roseGold-500/25 text-sm focus:outline-none focus:border-roseGold-500" />
+        </div>
+        <div>
+          <label for="inputLinkedin" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-[#4D3B45] dark:text-roseGold-300">LinkedIn URL</label>
+          <input id="inputLinkedin" type="url" placeholder="https://www.linkedin.com/in/yourprofile" class="w-full px-4 py-2.5 rounded-xl bg-pearl-50 dark:bg-velvet-800 border border-roseGold-500/25 text-sm focus:outline-none focus:border-roseGold-500" />
+        </div>
+        <button type="button" onclick="saveCustomLinks()" class="w-full py-3 rounded-xl bg-gradient-to-r from-roseGold-500 to-roseGold-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity">
+          Apply Links
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Set Current Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 2. Day & Night Mode Toggle with Safe Storage Fallback
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_err) {
+          // Ignore storage access errors in restricted contexts
+        }
+      }
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          themeIcon.className = 'fa-solid fa-sun text-roseGold-300 text-sm';
+          themeLabel.textContent = 'Day Mode';
+        } else {
+          htmlEl.classList.remove('dark');
+          themeIcon.className = 'fa-solid fa-moon text-roseGold-600 text-sm';
+          themeLabel.textContent = 'Night Mode';
+        }
+      }
+
+      const savedTheme = readStorage('talia_portfolio_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
+
+      themeToggle.addEventListener('click', function () {
+        const willBeDark = !htmlEl.classList.contains('dark');
+        applyTheme(willBeDark);
+        writeStorage('talia_portfolio_theme', willBeDark ? 'dark' : 'light');
+      });
+
+      // 3. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', function () {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // 4. Interactive Project Filtering
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-roseGold-500', 'text-white', 'shadow-sm');
+            b.classList.add('text-[#5B4953]', 'dark:text-[#CBBAC4]');
+          });
+          btn.classList.add('bg-roseGold-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-[#5B4953]', 'dark:text-[#CBBAC4]');
+
+          const filter = btn.getAttribute('data-filter');
+          projectCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 5. Project Details Modal Logic
+      const projectModal = document.getElementById('projectModal');
+      window.openProjectModal = function (title, desc, tags) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        const tagsContainer = document.getElementById('modalTags');
+        tagsContainer.innerHTML = '';
+        tags.forEach(function (tag) {
+          const span = document.createElement('span');
+          span.className = 'text-xs font-mono px-3 py-1 rounded-xl bg-pearl-100 dark:bg-velvet-800 text-roseGold-700 dark:text-roseGold-300 border border-roseGold-500/20';
+          span.textContent = tag;
+          tagsContainer.appendChild(span);
+        });
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      };
+
+      window.closeProjectModal = function () {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      };
+
+      // 6. Custom GitHub & LinkedIn Links Configuration
+      const linksModal = document.getElementById('linksModal');
+      window.openLinksModal = function () {
+        document.getElementById('inputGithub').value = readStorage('talia_github') || '';
+        document.getElementById('inputLinkedin').value = readStorage('talia_linkedin') || '';
+        linksModal.classList.remove('hidden');
+        linksModal.classList.add('flex');
+      };
+
+      window.closeLinksModal = function () {
+        linksModal.classList.add('hidden');
+        linksModal.classList.remove('flex');
+      };
+
+      function applySavedLinks() {
+        const gh = readStorage('talia_github');
+        const li = readStorage('talia_linkedin');
+        if (gh) {
+          document.getElementById('heroGithubLink').href = gh;
+          document.getElementById('bannerGithubLink').href = gh;
+          document.getElementById('contactGithubCard').href = gh;
+          document.querySelectorAll('.github-project-link').forEach(function (el) {
+            el.href = gh;
+          });
+        }
+        if (li) {
+          document.getElementById('heroLinkedinLink').href = li;
+          document.getElementById('contactLinkedinCard').href = li;
+        }
+      }
+
+      window.saveCustomLinks = function () {
+        const ghVal = document.getElementById('inputGithub').value.trim();
+        const liVal = document.getElementById('inputLinkedin').value.trim();
+        if (ghVal) writeStorage('talia_github', ghVal);
+        if (liVal) writeStorage('talia_linkedin', liVal);
+        applySavedLinks();
+        window.closeLinksModal();
+      };
+      applySavedLinks();
+
+      // 7. Scroll Reveal Observer with Guaranteed Visibility
+      const revealElements = document.querySelectorAll('.reveal');
+      function revealAllNow() {
+        revealElements.forEach(function (el) {
+          el.classList.remove('reveal-pending');
+          el.classList.add('active');
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        revealElements.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add('active');
+          } else {
+            el.classList.add('reveal-pending');
+          }
+        });
+
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('active');
+            }
+          });
+        }, { threshold: 0.05 });
+
+        revealElements.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        // Safety fallback so sections never stay hidden on tall screens or embedded previews
+        setTimeout(revealAllNow, 1200);
+      } else {
+        revealAllNow();
+      }
+
+      // 8. Subtle Rose-Gold Neural Constellation Canvas in Hero
+      const canvas = document.getElementById('neuralCanvas');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      let particles = [];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const w = canvas.offsetWidth || window.innerWidth;
+        const h = canvas.offsetHeight || window.innerHeight;
+        canvas.width = Math.max(1, w);
+        canvas.height = Math.max(1, h);
+      }
+
+      function initParticles() {
+        if (!canvas) return;
+        particles = [];
+        const count = Math.min(48, Math.max(14, Math.floor((canvas.width * canvas.height) / 22000)));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: Math.random() * 2 + 1.2
+          });
+        }
+      }
+
+      function animateNeuralNet() {
+        if (!canvas || !ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = htmlEl.classList.contains('dark');
+        const nodeColor = isDark ? 'rgba(245, 181, 196, 0.55)' : 'rgba(209, 107, 132, 0.45)';
+        const lineRGB = isDark ? '245, 181, 196' : '209, 107, 132';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = nodeColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 145) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + ((1 - dist / 145) * 0.25).toFixed(3) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateNeuralNet);
+      }
+
+      // 9. Periodic Night-Mode Chubby Rose-Pink Cat Stroller
+      const catRunner = document.getElementById('nightCatRunner');
+      const catSvg = document.getElementById('nightCatSvg');
+      let catActive = false;
+      let catWaitTimer = null;
+      let catX = -120;
+      let catDir = 1;
+      let lastTs = null;
+
+      function scheduleNextCatWalk(delayMs) {
+        if (catWaitTimer) {
+          clearTimeout(catWaitTimer);
+          catWaitTimer = null;
+        }
+        if (!htmlEl.classList.contains('dark')) return;
+        catWaitTimer = setTimeout(function () {
+          catWaitTimer = null;
+          if (!htmlEl.classList.contains('dark')) return;
+          const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+          catDir = Math.random() < 0.5 ? 1 : -1;
+          catX = catDir === 1 ? -120 : vw + 24;
+          catSvg.style.transform = catDir === 1 ? 'scaleX(1)' : 'scaleX(-1)';
+          catActive = true;
+          lastTs = null;
+          catRunner.style.transform = 'translate3d(' + catX + 'px, 0, 0)';
+        }, delayMs);
+      }
+
+      function stepCatWalk(ts) {
+        if (htmlEl.classList.contains('dark') && catActive) {
+          if (lastTs === null) lastTs = ts;
+          const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          lastTs = ts;
+          const speed = 76;
+          catX += catDir * speed * dt;
+          catRunner.style.transform = 'translate3d(' + catX + 'px, 0, 0)';
+
+          const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+          if ((catDir === 1 && catX > vw + 35) || (catDir === -1 && catX < -135)) {
+            catActive = false;
+            scheduleNextCatWalk(6500);
+          }
+        } else if (!htmlEl.classList.contains('dark')) {
+          catActive = false;
+        }
+        requestAnimationFrame(stepCatWalk);
+      }
+
+      const themeObs = new MutationObserver(function () {
+        if (htmlEl.classList.contains('dark')) {
+          if (!catActive && !catWaitTimer) {
+            scheduleNextCatWalk(500);
+          }
+        } else {
+          catActive = false;
+          if (catWaitTimer) {
+            clearTimeout(catWaitTimer);
+            catWaitTimer = null;
+          }
+        }
+      });
+      themeObs.observe(htmlEl, { attributes: true, attributeFilter: ['class'] });
+
+      window.addEventListener('resize', function () {
+        resizeCanvas();
+        initParticles();
+      });
+
+      function bootPortfolio() {
+        resizeCanvas();
+        initParticles();
+        animateNeuralNet();
+        requestAnimationFrame(stepCatWalk);
+        if (htmlEl.classList.contains('dark') && !catActive && !catWaitTimer) {
+          scheduleNextCatWalk(700);
+        }
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        bootPortfolio();
+      } else {
+        window.addEventListener('DOMContentLoaded', bootPortfolio);
+        window.addEventListener('load', bootPortfolio);
+      }
+    })();
+  </script>
+</body>
+</html>
